@@ -1,0 +1,9 @@
+extends: default.yaml
+
+modality: pet_only
+in_channels: 1
+image_keys: [pet]
+concat_keys: []
+
+training:
+  checkpoint_name: retinanet_pet

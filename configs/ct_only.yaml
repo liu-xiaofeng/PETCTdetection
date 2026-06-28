@@ -1,0 +1,9 @@
+extends: default.yaml
+
+modality: ct_only
+in_channels: 1
+image_keys: [ct]
+concat_keys: []
+
+training:
+  checkpoint_name: retinanet_ct

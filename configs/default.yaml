@@ -1,0 +1,68 @@
+# Paper-aligned defaults (DNN_LL_JMI_v2.pdf)
+
+seed: 42
+
+data:
+  volume_shape: [400, 400, 200]  # axial crop/pad target (H, W, D) in RAS
+  train_patch_size: [96, 96, 96]
+  min_lesion_volume: 3
+  orientation: RAS
+  num_workers: 4
+
+splits:
+  train_size: 700
+  val_size: 114
+  test_size: 200
+  random_state: 42
+
+model:
+  spatial_dims: 3
+  num_classes: 1
+  foreground_labels: [0]
+  # ResNet C3-C5 -> MONAI returned_layers [2, 3, 4] (1-indexed stages after stem)
+  returned_layers: [2, 3, 4]
+  feature_map_scales: [8, 16, 32]
+  size_divisible: 32
+  num_anchors: 3
+  anchors_file: configs/anchors.json
+
+training:
+  epochs: 500
+  iterations_per_epoch: 175
+  batch_size: 2
+  learning_rate: 1.0e-4
+  lr_scheduler:
+    name: ReduceLROnPlateau
+    mode: min
+    factor: 0.1
+    patience: 10
+  grad_clip_norm: 1.0
+  focal_gamma: 2.0
+  atss_num_candidates: 9
+  sampler_batch_size_per_image: 64
+  sampler_positive_fraction: 0.3
+  checkpoint_dir: checkpoints
+  log_dir: logs
+
+inference:
+  sliding_window:
+    roi_size: [96, 96, 96]
+    overlap: 0.25
+    mode: gaussian
+    sw_batch_size: 1
+  # Training-time visualization thresholds (not used for FROC/AP)
+  train_score_thresh: 0.1
+  train_nms_thresh: 0.22
+
+evaluation:
+  ap:
+    iou_thresholds: [0.1, 0.25, 0.5]
+    score_thresh: 0.5
+    nms_thresh: 0.1
+    max_detections_per_image: 10
+  froc:
+    iou_threshold: 0.25
+    score_thresh: 0.0
+    nms_thresh: 0.0
+    fixed_fp_per_scan: [0.5, 1.0, 2.0, 4.0, 8.0]
+  size_clusters: 3

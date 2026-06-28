@@ -1,0 +1,22 @@
+# Data and artifacts
+data/manifest.csv
+data/filename_map.csv
+data/*_private.csv
+splits/
+checkpoints/
+outputs/
+logs/
+*.pt
+*.pth
+*.ckpt
+tfevent*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.env
+.DS_Store

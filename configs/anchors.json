@@ -1,0 +1,9 @@
+{
+  "description": "PLACEHOLDER — not paper values. Run scripts/compute_anchors.py on the training split before training.",
+  "n_clusters": 3,
+  "anchor_shapes": [
+    [8.0, 8.0, 6.0],
+    [16.0, 14.0, 10.0],
+    [28.0, 26.0, 16.0]
+  ]
+}

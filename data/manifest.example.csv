@@ -1,0 +1,3 @@
+case_id,pet_path,ct_path,seg_path,has_lesion
+case_0001,imagesTr/case_0001_0001.nii.gz,imagesTr/case_0001_0000.nii.gz,labelsTr/case_0001.nii.gz,1
+case_0002,imagesTr/case_0002_0001.nii.gz,imagesTr/case_0002_0000.nii.gz,labelsTr/case_0002.nii.gz,0
