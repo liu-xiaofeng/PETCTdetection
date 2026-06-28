@@ -10,7 +10,7 @@ This repository provides training and evaluation code for three input configurat
 - **PET-only**
 - **CT-only**
 
-**No patient data, checkpoints, or result files are included.** You must download the [AutoPET dataset](https://autopet.grand-challenge.org/) locally.
+**No patient data included.** You must download the [AutoPET dataset](https://autopet.grand-challenge.org/) locally, accroding to their data usage policy.
 
 ## Requirements
 
