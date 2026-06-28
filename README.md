@@ -27,7 +27,7 @@ pip install -r requirements.txt
 
 ### 1. Prepare data
 
-Download AutoPET v1.1 and set `DATA_ROOT` to the dataset root (contains `imagesTr/` and `labelsTr/`).
+Download AutoPET and set `DATA_ROOT` to the dataset root (contains `imagesTr/` and `labelsTr/`).
 
 Build an anonymized manifest (paths use `case_XXXX` only; no Study UIDs in the public manifest):
 
@@ -105,42 +105,7 @@ python scripts/evaluate_froc_by_size.py --config configs/pet_ct.yaml \
   --checkpoint checkpoints/retinanet_petct.pt --out-dir outputs/froc_by_size_petct
 ```
 
-## Paper ↔ code mapping
-
-| Paper (Methods) | This repo |
-|-----------------|-----------|
-| 1014 studies; 700/114/200 split | `scripts/create_splits.py` + `configs/default.yaml` |
-| Axial crop 400×400×200, no resize | `AxialCropPadD` in `petctdetection/data/transforms.py` |
-| Exclude lesions &lt;3 voxels (evaluation only) | `FilterSegObjectsByVolumeD(min_vol=3)` in eval transforms |
-| ResNet-10 + FPN P3–P5 | `returned_layers: [2,3,4]`, `feature_map_scales: [8,16,32]` |
-| 3 k-means anchor sizes | `scripts/compute_anchors.py` → `configs/anchors.json` |
-| 500 epochs, 175 iter/epoch, batch 2, Adam 1e-4 | `petctdetection/training/trainer.py` |
-| Val loss plateau 10 epochs → lr×0.1 | `ReduceLROnPlateau` in trainer |
-| Val loss | Center crop (deterministic), not random patch |
-| FROC: IoU≥0.25, no score cut | `evaluation.froc.iou_threshold: 0.25`, `score_thresh: 0.0` |
-| AP: score≥0.5, NMS 0.1, top 10 | `evaluation.ap` in `configs/default.yaml` |
-| PET+CT / PET / CT inputs | `configs/pet_ct.yaml`, `pet_only.yaml`, `ct_only.yaml` |
-
-### Documented implementation choices (paper text incomplete)
-
-These are explicit, reproducible choices where the manuscript does not specify every detail:
-
-| Topic | Paper | This repository |
-|-------|-------|-----------------|
-| Training patches | Axial standardization to 400×400×200 | Plus random **96³** crops (MONAI RetinaNet / sliding-window compatible) |
-| `<3` voxel lesions | Excluded from **analysis** | Filtered in **eval** transforms only; kept for training labels |
-| FROC NMS | No score threshold stated | `score_thresh=0`, `nms_thresh=0` to retain full score range |
-| Anchor numeric values | Figure 2 (k-means) | Must run `compute_anchors.py`; shipped `anchors.json` is a placeholder |
-| Split reproduction | 700/114/200, stratified | Requires `build_manifest.py` case ordering (sorted PET filenames) + seed 42 |
-
-### Deviations removed from local prototyping code
-
-Earlier exploratory notebooks are **not** included. Corrections vs. those drafts:
-
-- No subsampling to ~502 cases
-- No 1000-epoch continuation training
-- No `IOU_THRESHOLD=0.01` or one-patch-per-scan evaluation
-- No manual FROC curve adjustment (`smooth_transition` / `SHIFT_CONFIG`)
+ 
 
 ## Project layout
 
