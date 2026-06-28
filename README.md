@@ -2,7 +2,7 @@
 
 Paper-aligned implementation for whole-body FDG PET/CT lesion detection and localization using a multimodal 3D RetinaNet, as described in:
 
-> *Quantifying Detectability and Localization of Multiple Lesions in Whole-Body FDG PET/CT with Multimodal 3D Deep Learning* (JMI submission / SPIE Medical Imaging 2026 extension).
+> *Quantifying Detectability and Localization of Multiple Lesions in Whole-Body FDG PET/CT with Multimodal 3D Deep Learning* (JMI submission / SPIE Medical Imaging 2026 (Oral presentation) extension).
 
 This repository provides training and evaluation code for three input configurations:
 
@@ -155,7 +155,12 @@ splits/           # Generated train/val/test case_id lists
 
 ## Citation
 
-If you use this code, please cite the paper and the AutoPET dataset (Gatidis et al., *Scientific Data* 2022).
+If you use this code, please cite the paper 
+
+Liu, X., Xia, M., Chemli, Y., El Fakhri, G., Liu, C. and Ouyang, J., 2026. AI-driven multi-lesion detection in whole-body FDG PET/CT. SPIE Medical Imaging 2026: Image Perception, Observer Performance, and Technology Assessment, 13928, p.1392808. (Oral presentation)
+
+https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13928/3087729/AIdriven-multilesion-detection-in-wholebody-FDG-PETCT/10.1117/12.3087729.full
+
 
 ## License
 
