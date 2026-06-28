@@ -39,7 +39,7 @@ python scripts/materialize_anonymized_paths.py \
 export DATA_ROOT=/path/to/autopet_anon
 ```
 
-`data/manifest.csv` and `data/filename_map.csv` are gitignored. **Do not commit** `filename_map.csv` — it links anonymized IDs to original AutoPET filenames.
+`data/manifest.csv` and `data/filename_map.csv` are gitignored.  
 
 ### 2. Create splits (700 / 114 / 200)
 
